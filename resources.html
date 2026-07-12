@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_top">
+<title>Resources | LoopIQ — Compliance-First Engineering, Explained</title>
+<meta name="description" content="230+ guides on compliance automation, audit-ready SDLC, and framework readiness — SOC 2, ISO 27001, HIPAA, FedRAMP, DORA and more. Built for engineering and compliance teams that ship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#0b1020;
+--navy-2:#121a33;
+--ink:#1c2333;
+--slate:#5a647a;
+--line:#e6e9f2;
+--bg:#f7f8fc;
+--white:#ffffff;
+--accent:#4f5dff;
+--accent-dark:#3a46d6;
+--accent-soft:#eef0ff;
+--green:#0e9f6e;
+--radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* Top nav */
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center}
+.nav-links{display:flex;gap:28px;font-size:14.5px;color:var(--slate);font-weight:500}
+.nav-links a:hover{color:var(--navy)}
+.nav-cta{background:linear-gradient(90deg,#32aee3,#bb37f6);color:#fff;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600}
+.nav-cta:hover{filter:brightness(1.12)}
+/* Hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 55%,#1a2450 100%);color:#fff;padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle at 35% 50%,rgba(50,174,227,.30),transparent 60%),radial-gradient(circle at 65% 50%,rgba(187,55,246,.26),transparent 60%)}
+.hero-kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9fb0ff;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.15;max-width:720px}
+.hero p.sub{margin-top:16px;font-size:18px;color:#c3cae0;max-width:640px}
+.hero p.sub strong{color:#fff}
+/* Search */
+.search-block{margin-top:36px;max-width:640px;position:relative;z-index:2}
+.search-bar{display:flex;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(4,8,24,.35)}
+.search-bar input{flex:1;border:0;outline:0;padding:17px 20px;font-size:16px;color:var(--ink)}
+.search-bar button{border:0;background:linear-gradient(90deg,#32aee3,#bb37f6);color:#fff;font-weight:700;font-size:15px;padding:0 28px;cursor:pointer}
+.search-bar button:hover{filter:brightness(1.12)}
+.search-hint{margin-top:14px;font-size:13.5px;color:#8e9ac0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:13px;font-weight:600;color:#dfe4ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.chip:hover{background:linear-gradient(90deg,#32aee3,#bb37f6);border-color:transparent}
+/* Stats strip */
+.stats{display:flex;gap:48px;margin-top:44px;position:relative;z-index:2}
+.stat b{display:block;font-size:26px;font-weight:800;color:#fff}
+.stat span{font-size:13.5px;color:#8e9ac0}
+section{padding:64px 0}
+.sec-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;gap:16px;flex-wrap:wrap}
+.sec-head .sec-link{margin-top:8px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.sec-head p{color:var(--slate);font-size:15px;max-width:560px;margin-top:6px}
+.sec-link{font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
+.sec-link:hover{color:var(--accent-dark)}
+/* Start here cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.18s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 10px 28px rgba(18,26,51,.09);transform:translateY(-2px);border-color:#cdd4ee}
+.tag{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:6px;margin-bottom:14px}
+.card h3{font-size:17.5px;font-weight:700;line-height:1.35;color:var(--navy)}
+.card p{font-size:14px;color:var(--slate);margin-top:10px;flex:1}
+.card .meta{margin-top:16px;font-size:12.5px;color:#98a1b8;font-weight:500}
+/* Topic grid */
+.topics{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.topic{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--bg);transition:.18s;display:flex;flex-direction:column}
+.topic:hover{background:var(--accent-soft);border-color:#c5cbfa}
+.topic h3 a:hover{color:var(--accent)}
+.topic-more{margin-top:14px;font-size:13px;font-weight:700;color:var(--accent)}
+.topic-more:hover{color:var(--accent-dark)}
+.topic .ico{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:19px}
+.topic:hover .ico{background:#fff}
+.topic h3{font-size:16.5px;font-weight:700;color:var(--navy)}
+.topic .count{font-size:12.5px;font-weight:600;color:var(--accent);margin-left:6px}
+.topic p{font-size:13.5px;color:var(--slate);margin-top:8px}
+.topic ul{list-style:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;flex:1}
+.topic li{font-size:13.5px;padding:4px 0;color:var(--ink)}
+.topic li a:hover{color:var(--accent)}
+.topic li::before{content:"→ ";color:var(--accent);font-weight:700}
+/* Roles */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.role{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.18s}
+.role:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(18,26,51,.08)}
+.role b{display:block;font-size:15.5px;color:var(--navy);margin-bottom:6px}
+.role p{font-size:13px;color:var(--slate)}
+.role .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--accent)}
+/* Latest strip */
+.latest-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px}
+.post-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line)}
+.post-row a{font-size:15px;font-weight:600;color:var(--ink)}
+.post-row a:hover{color:var(--accent)}
+.post-row time{font-size:12.5px;color:#98a1b8;white-space:nowrap}
+/* Help + newsletter band */
+.band{background:var(--navy);color:#fff}
+.band .inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px 0}
+.band h3{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.band p{color:#b9c1dc;font-size:14.5px;margin-top:10px;max-width:440px}
+.band .btn{display:inline-block;margin-top:18px;background:#fff;color:var(--navy);font-weight:700;font-size:14px;padding:11px 22px;border-radius:9px}
+.band .btn:hover{background:#e8ebff}
+.nl-form{display:flex;margin-top:18px;max-width:420px;border-radius:9px;overflow:hidden}
+.nl-form input{flex:1;border:0;outline:0;padding:12px 16px;font-size:14px}
+.nl-form button{border:0;background:linear-gradient(90deg,#32aee3,#bb37f6);color:#fff;font-weight:700;padding:0 20px;cursor:pointer}
+.nl-form button:hover{filter:brightness(1.12)}
+/* Final CTA */
+.cta{background:var(--white);text-align:center;border-top:1px solid var(--line)}
+.cta h2{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.cta p{color:var(--slate);margin-top:10px}
+.cta .actions{margin-top:24px;display:flex;gap:14px;justify-content:center}
+.btn-primary{background:linear-gradient(90deg,#32aee3,#bb37f6);color:#fff;font-weight:700;font-size:15px;padding:13px 28px;border-radius:10px}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--navy);font-weight:700;font-size:15px;padding:13px 28px;border-radius:10px}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+footer{background:var(--bg);padding:32px 0;text-align:center;font-size:13px;color:#98a1b8}
+@media(max-width:900px){
+.grid-3,.grid-topics{grid-template-columns:1fr 1fr}
+.grid-4{grid-template-columns:1fr 1fr}
+.latest-list{grid-template-columns:1fr}
+.band .inner{grid-template-columns:1fr}
+.nav-links{display:none}
+}
+@media(max-width:600px){
+.grid-3,.grid-topics,.grid-4{grid-template-columns:1fr}
+.stats{flex-wrap:wrap;gap:24px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="https://loopiq.com" aria-label="LoopIQ"><img src="https://static.wixstatic.com/media/d46216_9dbd48cdfa514abc84ac8a7796b3c410~mv2.png" alt="LoopIQ" style="height:34px;display:block"></a>
+<nav class="nav-links">
+<a href="https://loopiq.com">Product</a>
+<a href="https://www.loopiqblogs.com/blog">All Articles</a>
+<a href="https://help.loopiq.com">Help Center</a>
+<a href="https://loopiq.com/pricing">Pricing</a>
+</nav>
+<a class="nav-cta" href="https://loopiq.com/contact">Book a demo</a>
+</div>
+</header>
+<!-- HERO -->
+<div class="hero">
+<div class="wrap">
+<span class="hero-kicker">LoopIQ Resources</span>
+<h1>Ship fast. Prove it. Everything we know about audit&#8209;ready engineering.</h1>
+<p class="sub"><strong>230+ practical guides</strong> on compliance automation, audit evidence, and unified SDLC delivery — written for engineering leaders, DevOps teams, and compliance owners at regulated software companies.</p>
+<div class="search-block">
+<form class="search-bar" onsubmit="goSearch(event)">
+<input id="q" type="text" placeholder="Search 230+ articles… e.g. “SOC 2 evidence” or “release audit trail”" aria-label="Search articles">
+<button type="submit">Search</button>
+</form>
+<p class="search-hint">Or jump straight to your framework:</p>
+<div class="chips">
+<span class="chip" onclick="chipSearch('SOC 2')">SOC 2</span>
+<span class="chip" onclick="chipSearch('ISO 27001')">ISO 27001</span>
+<span class="chip" onclick="chipSearch('HIPAA')">HIPAA</span>
+<span class="chip" onclick="chipSearch('FedRAMP')">FedRAMP</span>
+<span class="chip" onclick="chipSearch('DORA')">DORA</span>
+<span class="chip" onclick="chipSearch('GAMP 5')">GAMP 5</span>
+<span class="chip" onclick="chipSearch('21 CFR Part 11')">21 CFR Part 11</span>
+<span class="chip" onclick="chipSearch('IEC 62304')">IEC 62304</span>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b>233</b><span>in-depth articles</span></div>
+<div class="stat"><b>6</b><span>topic collections</span></div>
+<div class="stat"><b>10+</b><span>frameworks covered</span></div>
+<div class="stat"><b>Weekly</b><span>new guides published</span></div>
+</div>
+</div>
+</div>
+<!-- START HERE -->
+<section>
+<div class="wrap">
+<div class="sec-head">
+<div>
+<h2>New here? Start with the essentials</h2>
+<p>Three cornerstone reads that explain why compliance is engineering's most expensive bottleneck — and how to make evidence a byproduct of shipping.</p>
+</div>
+<a class="sec-link" href="https://www.loopiqblogs.com/blog">Browse all articles →</a>
+</div>
+<div class="grid-3">
+<a class="card" href="https://www.loopiqblogs.com/post/the-complete-guide-to-compliance-first-sdlc-platforms-in-2026">
+<span class="tag">Foundations</span>
+<h3>The Complete Guide to Compliance-First SDLC Platforms in 2026</h3>
+<p>What "compliance-first" actually means, how unified platforms capture evidence as work happens, and what to look for before you buy.</p>
+<span class="meta">Guide · 2026</span>
+</a>
+<a class="card" href="https://www.loopiqblogs.com/post/software-audit-traceability-in-2026-a-complete-guide">
+<span class="tag">Audit Readiness</span>
+<h3>Software Audit Traceability in 2026: A Complete Guide</h3>
+<p>End-to-end traceability from requirement to release — the artifacts auditors expect and how to produce them without spreadsheets.</p>
+<span class="meta">Guide · 2026</span>
+</a>
+<a class="card" href="https://www.loopiqblogs.com/post/11-reasons-dev-teams-struggle-with-delivery-compliance">
+<span class="tag">The Problem</span>
+<h3>11 Reasons Dev Teams Struggle With Delivery Compliance</h3>
+<p>Tool sprawl, scattered evidence, manual screenshots: the failure modes that cost teams two days per release — and how to fix each one.</p>
+<span class="meta">Listicle · 2026</span>
+</a>
+</div>
+</div>
+</section>
+<!-- BROWSE BY TOPIC -->
+<section class="topics">
+<div class="wrap">
+<div class="sec-head">
+<div>
+<h2>Browse by topic</h2>
+<p>Every article, organized into six collections. Pick the problem you're solving today.</p>
+</div>
+</div>
+<div class="grid-topics">
+<div class="topic">
+<div class="ico">⚙️</div>
+<h3><a href="https://www.loopiqblogs.com/blog/categories/compliance-automation">Compliance Automation</a><span class="count">60</span></h3>
+<p>Automating evidence capture, approvals, SLAs, and rollback decisions so compliance proves itself.</p>
+<ul>
+<li><a href="https://www.loopiqblogs.com/post/how-to-replace-spreadsheets-with-automated-evidence">Replace spreadsheets with automated evidence</a></li>
+<li><a href="https://www.loopiqblogs.com/post/compliance-first-sdlc-automation-rules-in-loopiq">Compliance-first SDLC automation rules</a></li>
+</ul>
+<a class="topic-more" href="https://www.loopiqblogs.com/blog/categories/compliance-automation">View collection →</a>
+</div>
+<div class="topic">
+<div class="ico">🔍</div>
+<h3><a href="https://www.loopiqblogs.com/blog/categories/audit-evidence-traceability">Audit Evidence &amp; Traceability</a><span class="count">85</span></h3>
+<p>Producing audit-ready artifacts on demand: traceability, change control, and release sign-off.</p>
+<ul>
+<li><a href="https://www.loopiqblogs.com/post/it-auditor-guide-to-sdlc-evidence-on-demand">IT auditor guide to SDLC evidence on demand</a></li>
+<li><a href="https://www.loopiqblogs.com/post/10-sdlc-traceability-artifacts-to-automate-for-audits">10 traceability artifacts to automate</a></li>
+</ul>
+<a class="topic-more" href="https://www.loopiqblogs.com/blog/categories/audit-evidence-traceability">View collection →</a>
+</div>
+<div class="topic">
+<div class="ico">📋</div>
+<h3><a href="https://www.loopiqblogs.com/blog/categories/frameworks-regulations">Frameworks &amp; Regulations</a><span class="count">58</span></h3>
+<p>Framework-by-framework playbooks: SOC 2, ISO 27001, HIPAA, FedRAMP, DORA, GAMP 5, and more.</p>
+<ul>
+<li><a href="https://www.loopiqblogs.com/post/soc-2-and-hipaa-audit-prep-for-dev-teams-in-2026">SOC 2 + HIPAA audit prep for dev teams</a></li>
+<li><a href="https://www.loopiqblogs.com/post/how-to-meet-dora-incident-deadlines-in-2026">Meeting DORA incident deadlines</a></li>
+</ul>
+<a class="topic-more" href="https://www.loopiqblogs.com/blog/categories/frameworks-regulations">View collection →</a>
+</div>
+<div class="topic">
+<div class="ico">⚖️</div>
+<h3><a href="https://www.loopiqblogs.com/blog/categories/buyer-guides-comparisons">Buyer Guides &amp; Comparisons</a><span class="count">81</span></h3>
+<p>Evaluating platforms, consolidating toolchains, and honest comparisons — including LoopIQ vs. the field.</p>
+<ul>
+<li><a href="https://www.loopiqblogs.com/post/loopiq-vs-jira-for-iso-27001-sdlc-evidence">LoopIQ vs Jira for ISO 27001 evidence</a></li>
+<li><a href="https://www.loopiqblogs.com/post/12-criteria-for-a-unified-sdlc-platform-in-2026">12 criteria for a unified SDLC platform</a></li>
+</ul>
+<a class="topic-more" href="https://www.loopiqblogs.com/blog/categories/buyer-guides-comparisons">View collection →</a>
+</div>
+<div class="topic">
+<div class="ico">🤖</div>
+<h3><a href="https://www.loopiqblogs.com/blog/categories/ai-sdlc-governance">AI &amp; SDLC Governance</a><span class="count">25</span></h3>
+<p>Governed AI agents, AI-native delivery workspaces, and keeping AI-assisted work audit-ready.</p>
+<ul>
+<li><a href="https://www.loopiqblogs.com/post/loopiq-for-ai-native-sdlc-governance">LoopIQ for AI-native SDLC governance</a></li>
+<li><a href="https://www.loopiqblogs.com/post/9-ai-planning-features-in-unified-sdlc-workspaces">9 AI planning features in unified workspaces</a></li>
+</ul>
+<a class="topic-more" href="https://www.loopiqblogs.com/blog/categories/ai-sdlc-governance">View collection →</a>
+</div>
+<div class="topic">
+<div class="ico">🚀</div>
+<h3><a href="https://www.loopiqblogs.com/blog/categories/devops-delivery">DevOps &amp; Delivery</a><span class="count">96</span></h3>
+<p>CI/CD visibility, delivery metrics, and consolidating engineering tools without losing velocity.</p>
+<ul>
+<li><a href="https://www.loopiqblogs.com/post/8-metrics-that-prove-delivery-compliance-boosts-speed">8 metrics that prove compliance boosts speed</a></li>
+<li><a href="https://www.loopiqblogs.com/post/how-to-consolidate-engineering-tools-in-2026">How to consolidate engineering tools</a></li>
+</ul>
+<a class="topic-more" href="https://www.loopiqblogs.com/blog/categories/devops-delivery">View collection →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- BROWSE BY ROLE -->
+<section>
+<div class="wrap">
+<div class="sec-head">
+<div>
+<h2>Find your path by role</h2>
+<p>The same structure as our Help Center — pick the seat you're in.</p>
+</div>
+</div>
+<div class="grid-4">
+<a class="role" href="https://www.loopiqblogs.com/blog/categories/devops-delivery">
+<b>Engineering Leaders</b>
+<p>Prove velocity and governance coexist. Metrics, consolidation, and platform evaluation.</p>
+<span class="go">Start reading →</span>
+</a>
+<a class="role" href="https://www.loopiqblogs.com/blog/categories/compliance-automation">
+<b>Compliance &amp; GRC Owners</b>
+<p>Automate evidence collection and walk into audits with records already assembled.</p>
+<span class="go">Start reading →</span>
+</a>
+<a class="role" href="https://www.loopiqblogs.com/blog/categories/audit-evidence-traceability">
+<b>Auditors &amp; Assessors</b>
+<p>What evidence-on-demand looks like from the other side of the table.</p>
+<span class="go">Start reading →</span>
+</a>
+<a class="role" href="https://www.loopiqblogs.com/blog/categories/ai-sdlc-governance">
+<b>DevOps &amp; Platform Teams</b>
+<p>CI/CD integrations, automation rules, and governed AI in the delivery pipeline.</p>
+<span class="go">Start reading →</span>
+</a>
+</div>
+</div>
+</section>
+<!-- LATEST -->
+<section class="topics">
+<div class="wrap">
+<div class="sec-head">
+<div>
+<h2>Latest from the blog</h2>
+<p>New guides published every week.</p>
+</div>
+<a class="sec-link" href="https://www.loopiqblogs.com/blog">View all →</a>
+</div>
+<div class="latest-list">
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/compliance-first-sdlc-automation-rules-in-loopiq">Compliance-First SDLC Automation Rules in LoopIQ</a><time>Jul 8</time></div>
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/how-to-automate-hipaa-release-audit-trails-in-2026">How to Automate HIPAA Release Audit Trails in 2026</a><time>Jul 8</time></div>
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/how-to-reduce-3pao-evidence-requests-for-fedramp">How to Reduce 3PAO Evidence Requests for FedRAMP</a><time>Jul 7</time></div>
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/loopiq-for-ai-native-sdlc-governance">LoopIQ for AI-Native SDLC Governance</a><time>Jul 6</time></div>
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/how-to-replace-spreadsheets-with-automated-evidence">How to Replace Spreadsheets With Automated Evidence</a><time>Jul 5</time></div>
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/automate-test-evidence-and-change-control-in-2026">Automate Test Evidence and Change Control in 2026</a><time>Jul 3</time></div>
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/top-8-audit-ready-software-delivery-tools-for-2026">Top 8 Audit-Ready Software Delivery Tools for 2026</a><time>Jul 2</time></div>
+<div class="post-row"><a href="https://www.loopiqblogs.com/post/top-7-soc-2-software-delivery-platforms-for-2026">Top 7 SOC 2 Software Delivery Platforms for 2026</a><time>Jul 1</time></div>
+</div>
+</div>
+</section>
+<!-- HELP CENTER + NEWSLETTER -->
+<div class="band">
+<div class="wrap inner">
+<div>
+<h3>Using LoopIQ already? The Help Center has you covered.</h3>
+<p>Step-by-step product docs for every workflow — Ideas, Projects, ITSM, Test Management, Compliance, Automation — organized by role, from individual contributors to compliance owners.</p>
+<a class="btn" href="https://help.loopiq.com">Visit help.loopiq.com →</a>
+</div>
+<div>
+<h3>The compliance-first dev brief</h3>
+<p>Audit-ready engineering, governed agents, and what we're shipping. Straight to your inbox, biweekly. No fluff.</p>
+<a class="btn" href="https://loopiq.com/contact" style="background:linear-gradient(90deg,#32aee3,#bb37f6);color:#fff">Get the brief →</a>
+</div>
+</div>
+</div>
+<!-- FINAL CTA -->
+<section class="cta">
+<div class="wrap">
+<h2>Done reading? See it live.</h2>
+<p>Watch LoopIQ capture audit-ready evidence as a natural byproduct of your delivery workflow — in a 35-minute demo.</p>
+<div class="actions">
+<a class="btn-primary" href="https://loopiq.com/contact">Book a compliance demo</a>
+<a class="btn-ghost" href="https://loopiq.com">Start free trial</a>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap">© 2026 LoopIQ · <a href="https://loopiq.com/privacy-policy">Privacy Policy</a> · <a href="https://loopiq.com/terms-of-service">Terms of Service</a></div>
+</footer>
+<script>
+function goSearch(e){
+e.preventDefault();
+var q = document.getElementById('q').value.trim();
+if(q){ window.location.href = 'https://www.loopiqblogs.com/blog/search/' + encodeURIComponent(q); }
+}
+function chipSearch(term){
+window.location.href = 'https://www.loopiqblogs.com/blog/search/' + encodeURIComponent(term);
+}
+</script>
+</body>
+</html>
